@@ -1,6 +1,6 @@
 
 import axios from "axios";
-import { serverUrl } from "./App";
+
 
 const server = import.meta.env.VITE_SERVER_URL;
 
