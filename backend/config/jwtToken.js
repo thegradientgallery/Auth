@@ -7,6 +7,7 @@ import crypto from "crypto";
 
 
 export const generateToken=async(id,res)=>{
+  const isProduction = process.env.NODE_ENV === "production";
   const sessionId=crypto.randomBytes(16).toString("hex");
 
   const accessToken=await jwt.sign({id,sessionId},process.env.JWT_SECRET,{expiresIn:"15m"});
@@ -39,16 +40,18 @@ await redisclient.setEx(
 );
 
   res.cookie("access_token",accessToken,{
-    httpOnly:true,
-    secure:process.env.NODE_ENV === "production",
-    sameSite:"lax",
-    maxAge:15*60*1000
+    httpOnly: true,
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
+  maxAge: 15 * 60 * 1000,
+  path: "/"
   });
   res.cookie("refresh_token",refreshToken,{
-    httpOnly:true,
-    secure:process.env.NODE_ENV === "production",
-    sameSite:"lax",
-    maxAge:7*24*60*60*1000
+      httpOnly: true,
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+  path: "/"
 
   });
 
@@ -93,12 +96,14 @@ export const verifyRefreshToken=async(refreshToken)=>{
 };
 
 export const generateAccessToken=async(id,res,sessionId)=>{
+   const isProduction = process.env.NODE_ENV === "production";
    const accessToken=await jwt.sign({id,sessionId},process.env.JWT_SECRET,{expiresIn:"15m"});
      res.cookie("access_token",accessToken,{
-    httpOnly:true,
-    secure:process.env.NODE_ENV === "production",
-    sameSite:"lax",
-    maxAge:15*60*1000
+  httpOnly: true,
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+  path: "/"
   });
 }
 
