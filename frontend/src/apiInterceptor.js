@@ -1,7 +1,8 @@
 
 import axios from "axios";
+import { serverUrl } from "./App";
 
-const server = "http://localhost:5000";
+const server = serverUrl;
 
 const api = axios.create({
   baseURL: server,

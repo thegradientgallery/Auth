@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer } from "react-toastify";
@@ -19,8 +20,7 @@ import ProtectedRoute from "./pages/ProtectedRoute";
 import Verify from "./pages/Verify";
 import Dashboard from "./pages/Dashboard";
 
-export const serverUrl = "http://localhost:5000";
-
+export const serverUrl = import.meta.env.VITE_SERVER_URL;
 const App = () => {
   const dispatch = useDispatch();
   const { loading ,isAuthenticated} = useSelector((state) => state.auth);
