@@ -10,10 +10,9 @@ const Dashboard = () => {
 
   async function fetchAdminData() {
     try {
-      const { data } = await api.get(
-        `${serverUrl}/api/auth/admin`,
-        { withCredentials: true }
-      );
+      const { data } = await api.get
+        ("/api/auth/admin");
+      
 
       setContent(data.message);
     } catch (error) {
