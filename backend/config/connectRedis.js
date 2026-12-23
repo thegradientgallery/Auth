@@ -1,16 +1,24 @@
-import { createClient } from "redis"
-import { configDotenv } from "dotenv";configDotenv();
 
- export const redisclient = createClient({
-url:process.env.REDIS_URL
+import { createClient } from "redis";
+import dotenv from "dotenv";
+dotenv.config();
+
+export const redisclient = createClient({
+  url: process.env.REDIS_URL
 });
 
-redisclient.on("error", function(err) {
-  throw err;
+// Listen for Redis errors
+redisclient.on("error", (err) => {
+  console.error("Redis Error:", err);
 });
 
-export const connectRedis=async()=>{
-  await redisclient.connect();
-  console.log("Redis Connected");
-}
+export const connectRedis = async () => {
+  try {
+    await redisclient.connect();
+    console.log("Redis Connected");
 
+  } catch (error) {
+    console.error("Redis Connection Failed:", error);
+    throw error;
+  }
+};
