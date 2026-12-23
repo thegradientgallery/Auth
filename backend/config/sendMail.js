@@ -1,15 +1,17 @@
 
 import nodemailer from "nodemailer";
 
+
 const transporter = nodemailer.createTransport({
-  host: "smtp.gmail.com",
-  port: 465,
-  secure: true, // Uses SSL/TLS connection
+  host: "smtp-relay.brevo.com",
+  port: 587,
+  secure: false,
   auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
+    user: process.env.BREVO_USER,
+    pass: process.env.BREVO_SMTP_KEY,
   },
 });
+
 
 export const sendMail = async ({ email, subject, html }) => {
   try {
