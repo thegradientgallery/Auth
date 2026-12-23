@@ -2,7 +2,7 @@ import crypto from "crypto"
 import { redisclient } from "./connectRedis.js";
 
 
-export const generateCsrfToken=async(userId,res)=>{
+export const generateCsrfToken=async(userId,res)=>{const isProduction = process.env.NODE_ENV === "production";
   const csrfToken=crypto.randomBytes(32).toString("hex");
 
   const csrfKey=`csrf:${userId}`;
@@ -10,11 +10,11 @@ export const generateCsrfToken=async(userId,res)=>{
   await redisclient.setEx(csrfKey,300,csrfToken)
 
   res.cookie("csrf_Token",csrfToken,{
-    secure:process.env.NODE_ENV === "production",
-    httpOnly:false,
-    sameSite:"lax",
-    maxAge: 5 * 60 * 1000,
-    path: "/",
+    httpOnly: false,
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
+  maxAge: 5 * 60 * 1000,
+  path: "/"
   });
   return csrfToken
 };
