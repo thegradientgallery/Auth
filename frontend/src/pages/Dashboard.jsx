@@ -10,8 +10,7 @@ const Dashboard = () => {
 
   async function fetchAdminData() {
     try {
-      const { data } = await api.get
-        ("/api/auth/admin");
+   const { data } = await api.get("/api/auth/admin");
       
 
       setContent(data.message);
